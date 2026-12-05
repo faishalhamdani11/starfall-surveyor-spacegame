@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Starfall Surveyor</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="app">
+  <header>
+    <div class="logo">STARFALL<span>SURVEYOR</span></div>
+    <div class="tagline">Chart the sector. Survey every site. Don't run dry out there.</div>
+  </header>
+
+  <!-- TITLE / HOW TO PLAY -->
+  <section id="screen-title" class="screen">
+    <div class="howto">
+      <h2>Mission briefing</h2>
+      <ol>
+        <li>You pilot the survey ship <b>SV Starfall</b> on a star map of <b>8 sites</b>: planets, ruins, a signal source and two starports.</li>
+        <li><b>Fly</b> with <b>WASD / arrow keys</b>, or <b>click a site</b> to autopilot there. Flying burns <b>Fuel</b> by distance.</li>
+        <li>When you reach a site, press <b>E</b> (or the Scan button) to <b>survey</b> it. Surveys earn <b>Data</b> - but some sites bite back and damage your <b>Hull</b>.</li>
+        <li><b>Starports</b> (gold rings) refuel and repair you for free - press <b>R</b> when docked.</li>
+        <li><b>Win:</b> survey all 8 sites. <b>Lose:</b> run out of fuel away from a starport, or lose all hull.</li>
+      </ol>
+      <p class="controls">Controls: WASD / arrows to fly, click a site for autopilot, <b>E</b> scan, <b>R</b> refuel &amp; repair, <b>M</b> sound. Every discovery is written to the ship's log.</p>
+    </div>
+    <div class="site-demo" aria-hidden="true">
+      <span class="chip port">Kepler Haven (starport)</span><span class="arrow">&#10132;</span>
+      <span class="chip">Verdant Prime</span><span class="arrow">&#10132;</span>
+      <span class="chip">Ruins of Thren</span><span class="arrow">&#10132;</span>
+      <span class="chip">Signal Deep</span>
+    </div>
+    <button id="btn-start" class="big-btn">Launch survey</button>
+  </section>
+
+  <!-- PLAY -->
+  <section id="screen-play" class="screen hidden">
+    <div class="play-layout">
+      <div class="map-wrap">
+        <canvas id="map" width="800" height="600"></canvas>
+        <div id="map-hint" class="map-hint"></div>
+      </div>
+      <aside class="panel">
+        <div class="res-grid">
+          <div class="res-box fuel"><label>Fuel</label><div id="res-fuel">100</div><div class="bar"><div id="bar-fuel"></div></div></div>
+          <div class="res-box hull"><label>Hull</label><div id="res-hull">100</div><div class="bar"><div id="bar-hull"></div></div></div>
+          <div class="res-box data"><label>Data</label><div id="res-data">0</div><div class="bar"><div id="bar-data"></div></div></div>
+          <div class="res-box sites"><label>Sites surveyed</label><div id="res-sites">0 / 8</div><div class="bar"><div id="bar-sites"></div></div></div>
+        </div>
+        <div class="site-info">
+          <div class="si-label">Current location</div>
+          <div id="si-name" class="si-name">Kepler Haven</div>
+          <div id="si-desc" class="si-desc">Starport. Refuel and repair here.</div>
+        </div>
+        <div class="actions">
+          <button id="btn-scan" class="act-btn">Scan site (E)</button>
+          <button id="btn-refuel" class="act-btn">Refuel + repair (R)</button>
+        </div>
+        <div class="log-wrap">
+          <div class="log-title">Discovery log</div>
+          <ul id="log" class="log"></ul>
+        </div>
+      </aside>
+    </div>
+  </section>
+
+  <!-- WIN -->
+  <section id="screen-win" class="screen hidden">
+    <h2 class="over-title win">Sector charted!</h2>
+    <p class="over-sub">All 8 sites surveyed. The Starfall's charts will guide every ship that follows.</p>
+    <div class="stats">
+      <div class="stat"><label>Data collected</label><div id="w-data">0</div></div>
+      <div class="stat"><label>Fuel remaining</label><div id="w-fuel">0</div></div>
+      <div class="stat"><label>Hull remaining</label><div id="w-hull">0</div></div>
+      <div class="stat"><label>Discoveries logged</label><div id="w-finds">0</div></div>
+    </div>
+    <ul id="log-win" class="log log-final"></ul>
+    <button id="btn-again-win" class="big-btn">Survey again</button>
+  </section>
+
+  <!-- GAME OVER -->
+  <section id="screen-over" class="screen hidden">
+    <h2 class="over-title">Ship lost</h2>
+    <p class="over-sub" id="over-reason">Out of fuel, drifting in the dark.</p>
+    <div class="stats">
+      <div class="stat"><label>Sites surveyed</label><div id="o-sites">0 / 8</div></div>
+      <div class="stat"><label>Data collected</label><div id="o-data">0</div></div>
+      <div class="stat"><label>Fuel remaining</label><div id="o-fuel">0</div></div>
+      <div class="stat"><label>Hull remaining</label><div id="o-hull">0</div></div>
+    </div>
+    <ul id="log-over" class="log log-final"></ul>
+    <button id="btn-again-over" class="big-btn">Try again</button>
+  </section>
+
+  <footer>Starfall Surveyor - an original space exploration game. No network, no installs: just open and play.</footer>
+</div>
+<script src="game.js"></script>
+</body>
+</html>
