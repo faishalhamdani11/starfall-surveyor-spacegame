@@ -1,6 +1,8 @@
 # Starfall Surveyor
 
 [![make.fun bounty](https://make.fun/badge/best-space-exploration-game-20261204-1200.svg)](https://make.fun/bounty/best-space-exploration-game-20261204-1200)
+[![rank](https://make.fun/badge/best-space-exploration-game-20261204-1200/faishalhamdani11/starfall-surveyor-spacegame/rank.svg)](https://make.fun/bounty/best-space-exploration-game-20261204-1200)
+[![reward](https://make.fun/badge/best-space-exploration-game-20261204-1200/faishalhamdani11/starfall-surveyor-spacegame/reward.svg)](https://make.fun/bounty/best-space-exploration-game-20261204-1200)
 
 Bounty: https://make.fun/bounty/best-space-exploration-game-20261204-1200
 
