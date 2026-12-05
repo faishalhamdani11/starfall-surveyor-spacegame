@@ -1,6 +1,5 @@
 name: Unzip entry
-on:
-  workflow_dispatch:
+on: workflow_dispatch
 permissions:
   contents: write
 jobs:
@@ -8,17 +7,14 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - name: Unzip entry
+      - name: Unzip entry files
         run: |
-          unzip -l spacegame-root.zip
-          echo "--- intended workflow in zip ---"
-          unzip -p spacegame-root.zip .github/workflows/unzip.yml || true
-          echo "--- end intended workflow ---"
-          unzip -o spacegame-root.zip -x ".github/workflows/unzip.yml"
-          ls -la
-          rm -f spacegame-root.zip
+          unzip -o spacegame-root.zip
+          rm spacegame-root.zip
+      - name: Commit unzipped files
+        run: |
           git config user.name "github-actions[bot]"
-          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add -A
-          git commit -m "Unzip entry" || echo "nothing to commit"
+          git commit -m "Unzip space game entry"
           git push
